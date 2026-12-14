@@ -10,8 +10,8 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  const token = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
+  const chatId = (process.env.TELEGRAM_CHAT_ID || "").trim();
   if (!token || !chatId) {
     console.error("Telegram lead endpoint is missing required environment variables");
     return res.status(503).json({ ok: false, error: "Service is not configured" });
