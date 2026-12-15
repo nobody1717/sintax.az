@@ -5,6 +5,7 @@ const T={
 az:{meta:"sintax.az — Bakıdan proqramlaşdırma məktəbi",nav:["Kurslar","Review","Trek seçimi","Sual-cavab"],cta:"Pulsuz dərs",
 lb:{c:"01 / KURSLAR",w:"02 / HƏFTƏ",r:"03 / REVIEW",m:"04 / TREK",a:"05 / QEYDİYYAT",s:"06 / SOSİAL ŞƏBƏKƏLƏR",q:"07 / SUAL-CAVAB"},
 social:{h:"Bizi sosial şəbəkələrdə izlə.",soon:"Tezliklə"},
+py:{label:"PYTHON / OYUN SAHƏSİ",h:"Özünü sına",editor:"Kodun",idle:"Hazırdır",loading:"Python yüklənir...",running:"Kod icra olunur...",ready:"İcra tamamlandı",error:"İcra xətası",stopped:"İcra dayandırıldı",run:"İcra et",stop:"Dayandır",shortcut:"Ctrl + Enter ilə də başlada bilərsən",output:"NƏTİCƏ",empty:"Nəticə burada görünəcək.",noWorker:"Python mühiti başladıra bilmədik. Səhifəni HTTPS üzərindən aç və yenidən cəhd et."},
 hero:{h1:"Layihələr quraraq proqramlaşdırmanı öyrən.",sub:"Yalnız onlayn. 8 nəfərədək qruplar və fərdi dərslər, həftədə 3 canlı Zoom dərsi, hər sətrin mentorla təhlili.",sec:"Kursların reyestri",m0:"Yalnız onlayn · Zoom",m1:"Qrup və fərdi dərslər",m2:"3 dərs / həftə"},
 comp:{task:"Tapşırıq: n-ci Fibonaççi ədədi",run:"Run",idle:"Run düyməsini bas.",mh:"MENTOR",ex:"exit 0 · {ms} ms",bad:"n 0 ilə 70 arasında olmalıdır.",m0:"Dəyər 0–70 aralığında olmalıdır. Funksiya əvvəlcə girişi yoxlamalıdır.",m1:"Baza halı: n={n} üçün dövr işləmir, nəticə dərhal qaytarılır.",m2:"Dövr {n} addım edir. Rekursiv variant {calls} çağırış edərdi, ona görə dövr seçirik."},
 c:{h:"Beş kurs yox, dörd dəqiq yol.",lvl:["Sıfırdan","Praktika","Alqoritmlər"],w:"{w} həftə",pr:"Çıxışda layihə",stk:"Stack",lvt:"Səviyyə",mod:"Modullar həftələr üzrə",en:"Qeydiyyat",
@@ -22,6 +23,7 @@ rv:{c1:"Adı aydın et: l nədir? Tip göstəricisi oxucuya kontrakt verir.",c2:
 ru:{meta:"sintax.az — школа программирования из Баку",nav:["Курсы","Ревью","Подбор трека","FAQ"],cta:"Бесплатный урок",
 lb:{c:"01 / КУРСЫ",w:"02 / НЕДЕЛЯ",r:"03 / РЕВЬЮ",m:"04 / ТРЕК",a:"05 / ЗАПИСЬ",s:"06 / СОЦСЕТИ",q:"07 / FAQ"},
 social:{h:"Мы в социальных сетях.",soon:"Скоро"},
+py:{label:"PYTHON / ПЕСОЧНИЦА",h:"Испытай себя",editor:"Ваш код",idle:"Готово",loading:"Загружаем Python...",running:"Выполняем код...",ready:"Выполнение завершено",error:"Ошибка выполнения",stopped:"Выполнение остановлено",run:"Запустить",stop:"Остановить",shortcut:"Также можно запустить сочетанием Ctrl + Enter",output:"ВЫВОД",empty:"Результат появится здесь.",noWorker:"Не удалось запустить Python. Откройте страницу по HTTPS и попробуйте ещё раз."},
 hero:{h1:"Учись программировать, создавая проекты.",sub:"Только онлайн: группы до 8 человек и индивидуальные занятия. Три живых урока в Zoom в неделю и разбор каждой твоей строчки с ментором.",sec:"Реестр курсов",m0:"Только онлайн · Zoom",m1:"Группы и индивидуальные занятия",m2:"3 урока в неделю"},
 comp:{task:"Задача: n-е число Фибоначчи",run:"Run",idle:"Нажми Run.",mh:"МЕНТОР",ex:"exit 0 · {ms} мс",bad:"n должно быть от 0 до 70.",m0:"Значение должно быть от 0 до 70. Функция сначала проверяет вход.",m1:"Базовый случай: при n={n} цикл не запускается, результат возвращается сразу.",m2:"Цикл делает {n} шагов. Рекурсивная версия сделала бы {calls} вызовов, поэтому берём цикл."},
 c:{h:"Не пять курсов, а четыре точных маршрута.",lvl:["С нуля","Практика","Алгоритмы"],w:"{w} недель",pr:"Проект на выходе",stk:"Стек",lvt:"Уровень",mod:"Модули по неделям",en:"Записаться",
@@ -71,6 +73,22 @@ function renderForm(){const f=t("f");$("#fb").innerHTML=`<div class="form-locked
 <label>${f.val}<input type="text" name="c" autocomplete="off" maxlength="100"></label>
 <button class="btn ac" type="button">${t("f.send")}</button></fieldset></form>
 <div class="form-overlay" role="status"><span class="lb">NOTICE / QEYD</span><h3>${f.unavailable}</h3><p>${f.direct}</p><p>${f.directHelp}</p><div class="direct-links"><a class="btn g" href="https://www.instagram.com/sintax.az/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="btn g" href="https://www.tiktok.com/@sintax.az" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div></div></div>`}
+let pythonWorker=null,pythonRunning=false;
+function setPythonRunning(running){pythonRunning=running;$("#py-run").disabled=running;$("#py-stop").disabled=!running}
+function appendPythonOutput(text,isError){const output=$("#py-output");if(output.textContent)output.textContent+="\n";output.textContent+=isError?"✖ "+text:text}
+function startPythonWorker(){if(pythonWorker)return true;
+try{pythonWorker=new Worker("./python-worker.js")}catch(error){console.error("Could not start Python worker",error);$("#py-status").textContent=t("py.error");$("#py-output").textContent=t("py.noWorker");return false}
+pythonWorker.addEventListener("message",e=>{const message=e.data;
+if(message.type==="output")appendPythonOutput(message.text,false);
+else if(message.type==="stderr")appendPythonOutput(message.text,true);
+else if(message.type==="status")$("#py-status").textContent=t("py."+message.value);
+else if(message.type==="result")appendPythonOutput(message.text,false);
+else if(message.type==="done"){setPythonRunning(false);$("#py-status").textContent=t("py.ready")}
+else if(message.type==="error"){appendPythonOutput(message.text,true);setPythonRunning(false);$("#py-status").textContent=t("py.error")}});
+pythonWorker.addEventListener("error",e=>{console.error("Python worker failed",e.message);$("#py-output").textContent=e.message||t("py.noWorker");$("#py-status").textContent=t("py.error");setPythonRunning(false);pythonWorker.terminate();pythonWorker=null});
+return true}
+function runPython(){if(pythonRunning)return;$("#py-output").textContent="";$("#py-status").textContent=t("py.loading");setPythonRunning(true);if(!startPythonWorker()){setPythonRunning(false);return}pythonWorker.postMessage({code:$("#py-code").value})}
+function stopPython(){if(!pythonRunning)return;if(pythonWorker){pythonWorker.terminate();pythonWorker=null}setPythonRunning(false);$("#py-status").textContent=t("py.stopped");appendPythonOutput(t("py.stopped"),true)}
 function render(){document.documentElement.lang=L;document.title=t("meta");$("#seg").dataset.l=L;$$("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
 $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("#nav").innerHTML=t("nav").map((n,i)=>`<a href="#${["syllabus","review","match","faq"][i]}">${n}</a>`).join("");
 const m=t("mq").map(x=>`<span>${x}</span>`).join("");$("#mqt").innerHTML=m+m;
@@ -88,6 +106,8 @@ if(q("[data-close]")||e.target.id=="ov")closeD()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closeD()});
 $("#rows").addEventListener("pointerover",e=>{const r=e.target.closest(".row");if(r&&+r.dataset.i!=hov){hov=+r.dataset.i;$$(".row").forEach((x,i)=>x.classList.toggle("on",i==hov));renderPv()}});
 $("#rows").addEventListener("focusin",e=>{const r=e.target.closest(".row");if(r){hov=+r.dataset.i;$$(".row").forEach((x,i)=>x.classList.toggle("on",i==hov));renderPv()}});
+$("#py-run").addEventListener("click",runPython);$("#py-stop").addEventListener("click",stopPython);
+$("#py-code").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();runPython()}});
 $("#n").addEventListener("input",e=>{N=parseInt(e.target.value,10);$("#code").innerHTML=lines(hl(CODE[tab][0].replace("N",isNaN(N)?"n":N)))});
 $("#n").addEventListener("keydown",e=>{if(e.key=="Enter")$("#run").click()});
 $("#run").addEventListener("click",()=>{const bar=$(".bar");bar.classList.remove("go");void bar.offsetWidth;bar.classList.add("go");const n=parseInt($("#n").value,10);N=n;$("#code").innerHTML=lines(hl(CODE[tab][0].replace("N",isNaN(n)?"n":n)));$("#con").innerHTML=`<span class=c>$ ${CODE[tab][1]}</span>`;

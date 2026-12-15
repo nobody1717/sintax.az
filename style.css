@@ -31,6 +31,19 @@ header .btn{min-height:40px;padding:0 16px;font-size:15px}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 /* compiler */
 .comp{margin-top:64px;border:1px solid var(--ink);background:var(--sf);border-radius:6px;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.py-terminal{overflow:hidden;background:var(--sf);border:1px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink)}
+.py-windowbar{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;background:var(--ink);color:#F4F4F0;font:500 12px var(--mono)}
+#py-status{margin-left:auto;color:#B4B4BC;text-align:right}
+.py-editor-label{padding:18px 22px 0;color:var(--mu);font:500 12px var(--mono)}
+#py-code{display:block;width:100%;min-height:220px;resize:vertical;padding:18px 22px;background:#111113;color:#F4F4F0;border:0;border-bottom:1px solid #38383D;border-radius:0;font:400 14px/1.8 var(--mono);tab-size:4}
+#py-code:focus{outline:2px solid var(--ac);outline-offset:-2px}
+.py-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.py-controls .btn{min-height:40px;padding:0 16px}
+.py-controls .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.py-shortcut{margin-left:auto;color:var(--mu);font:400 11px var(--mono)}
+.py-output-wrap{padding:16px 20px}.py-output-wrap>.lb{display:block;margin-bottom:8px}
+#py-output{min-height:56px;max-height:260px;overflow:auto;padding:14px 16px;background:#111113;color:#F4F4F0;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.7 var(--mono)}
+.py-output-wrap #py-output:empty::after{content:"";display:inline-block;width:7px;height:14px;vertical-align:middle;background:var(--ac);animation:bl 1s steps(1) infinite}
 .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ink);background:var(--bg);flex-wrap:wrap}
 .tabs{display:flex;gap:4px;margin-right:auto;font:500 13px var(--mono)}.tabs button{background:none;border:1px solid transparent;border-radius:4px;padding:8px 12px;cursor:pointer;color:var(--mu);min-height:38px}.tabs button[aria-selected=true]{border-color:var(--ink);color:var(--ink);background:var(--sf)}
 .bar label{display:flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--mu)}.bar input{width:72px;border:1px solid var(--ink);border-radius:4px;padding:8px;background:var(--sf);font:600 14px var(--mono)}
@@ -106,6 +119,7 @@ footer{border-top:1px solid var(--ink);padding:28px 0;font:500 13px var(--mono);
 .direct-links .btn.g:hover{color:#fff}
 .social-card.unavailable:hover .social-soon,.social-card.unavailable:focus-visible .social-soon{opacity:1;transform:translateY(-50%)}
 @media(max-width:900px){nav{display:none}header .w{justify-content:space-between}.seg{margin-left:auto}.hero .top{display:block}.hero .meta{margin-top:20px}.hero .sub{margin-top:22px}.cb,.reg,.fm{grid-template-columns:1fr}.rt{border-left:0;border-top:1px solid var(--ink)}.pv{display:none}.sec{display:block}.sec>.lb{padding:0 0 16px}.sec>.bd{gap:32px}section{padding:72px 0}.row{grid-template-columns:36px 1fr 24px}.row .lv{display:none}.comp{box-shadow:5px 5px 0 var(--ink)}}
+@media(max-width:560px){.py-windowbar{gap:8px;padding:0 10px;font-size:10px}#py-code{min-height:180px;padding:14px;font-size:12px}.py-controls{gap:8px}.py-shortcut{width:100%;margin-left:0}.py-output-wrap{padding:14px}}
 @media(max-width:560px){header .btn{display:none}}
 .hero .w{position:relative}.bdg{position:absolute;right:24px;top:-8px;width:132px;height:132px;z-index:2}.bdg .holo-base{transform-origin:60px 60px;animation:holo-shift 4s linear infinite}.bdg .holo-shine{opacity:0;animation:holo-sweep 3s ease-in-out infinite}.bdg .holo-edge{animation:holo-pulse 1.2s ease-in-out infinite alternate}@keyframes holo-shift{0%{filter:hue-rotate(0deg) saturate(1.4) brightness(1)}50%{filter:hue-rotate(180deg) saturate(2) brightness(1.2)}100%{filter:hue-rotate(360deg) saturate(1.4) brightness(1)}}@keyframes holo-sweep{0%{transform:translateX(-80px);opacity:0}12%{opacity:.85}55%{transform:translateX(180px);opacity:.25}65%,100%{transform:translateX(180px);opacity:0}}@keyframes holo-pulse{from{stroke-opacity:.35;stroke-width:.7}to{stroke-opacity:1;stroke-width:2}}
 .sp{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left}
